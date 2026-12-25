@@ -1,16 +1,19 @@
 #include <stdio.h>
+#include <limits.h>
 
 int main()
 {
-    long long a, b, x, y, rem, gcd, lcm;
+    long long a, b;
+    long long x, y, rem;
+    long long gcd, lcm;
 
     printf("Enter two positive integers: ");
     scanf("%lld %lld", &a, &b);
 
     if (a <= 0 || b <= 0)
     {
-        printf("Please enter positive integers.");
-        return 0;
+        printf("Invalid Input! Both numbers must be positive.\n");
+        return 1;
     }
 
     x = a;
@@ -24,10 +27,19 @@ int main()
     }
 
     gcd = x;
-    lcm = (a / gcd) * b;
 
-    printf("GCD (HCF) = %lld\n", gcd);
-    printf("LCM = %lld\n", lcm);
+    if ((a / gcd) > LLONG_MAX / b)
+    {
+        printf("GCD = %lld\n", gcd);
+        printf("LCM is too large to fit in long long.\n");
+    }
+    else
+    {
+        lcm = (a / gcd) * b;
+
+        printf("GCD (HCF) = %lld\n", gcd);
+        printf("LCM = %lld\n", lcm);
+    }
 
     return 0;
 }
