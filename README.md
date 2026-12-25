@@ -78,8 +78,8 @@ Displays the calculated LCM.
 Step 10: End Program
 return 0;
 Indicates that the program has executed successfully.
-Final Output:
+sample input:
 Enter two positive integers: 12 18
-
+sample output:
 GCD (HCF) = 6
 LCM = 36
