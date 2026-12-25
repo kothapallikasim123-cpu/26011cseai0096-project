@@ -1,85 +1,52 @@
-# 26011cseai0096-project
-code explanation:
-Step 1: Header File
+GCD (HCF) and LCM Calculator
 
-#include <stdio.h>
+1. Project Overview
 
-Includes the standard input/output library.
-Used for printf() and scanf().
+This project calculates the Greatest Common Divisor (GCD) and Least Common Multiple (LCM) of two positive integers using the Euclidean Algorithm.
 
-Step 2: Declare Variables
-long long a, b, x, y, rem, gcd, lcm;
-a, b – Store two input numbers.
-x, y – Temporary variables.
-rem – Stores the remainder.
-gcd – Stores the Greatest Common Divisor.
-lcm – Stores the Least Common Multiple.
+2. Programming Language
 
-Step 3: Read Input
-printf("Enter two positive integers: ");
-scanf("%lld %lld", &a, &b);
-Takes two numbers from the user.
-Stores them in a and b.
+C Language
 
-Step 4: Validate Input
-if (a <= 0 || b <= 0)
-{
-    printf("Both numbers must be positive.\n");
-    return 0;
-}
-Checks whether both numbers are positive.
-If either number is zero or negative, the program displays an error message and stops.
+3. Project Features
 
-Step 5: Copy Values
-x = a;
-y = b;
-Copies a into x.
-Copies b into y.
+- Calculates GCD of two numbers.
+- Calculates LCM of two numbers.
+- Uses the Euclidean Algorithm.
+- Validates positive integer inputs.
+- Uses long long data types.
 
-Step 6: Apply Euclidean Algorithm
-while (y != 0)
-{
-    rem = x % y;
-    x = y;
-    y = rem;
-}
-Finds the remainder using %.
-Assigns y to x.
-Assigns the remainder to y.
-Repeats until y becomes zero.
-Example: a = 12, b = 18
+4. Algorithm
 
-Step   x    y     rem=x%y
-1.     12   18     12
-2.     18   12     6     
-3.     12   6      0
+1. Read two positive integers.
+2. Copy the numbers into x and y.
+3. Calculate the remainder using the modulus operator.
+4. Repeat until y becomes zero.
+5. Assign x to GCD.
+6. Calculate LCM using (a / gcd) * b.
+7. Display GCD and LCM.
 
-Now y = 0, so the loop stops.
+5. How to Compile
 
-Step 7: Calculate GCD
-gcd = x;
-After the loop, x contains the GCD.
-Therefore, GCD = 6.
+gcc gcd_lcm.c -o gcd_lcm
 
-Step 8: Calculate LCM
-lcm = (a / gcd) * b;
-Formula:
-LCM = (a × b) / GCD
-Calculation:
-LCM = (12 / 6) × 18
-LCM = 2 × 18 = 36
+6. How to Run
 
-Step 9: Display Output
-printf("GCD (HCF) = %lld\n", gcd);
-printf("LCM = %lld\n", lcm);
-Displays the calculated GCD.
-Displays the calculated LCM.
+./gcd_lcm
 
-Step 10: End Program
-return 0;
-Indicates that the program has executed successfully.
-sample input:
-Enter two positive integers: 12 18
-sample output:
+7. Sample Input
+
+12 18
+
+8. Sample Output
+
 GCD (HCF) = 6
 LCM = 36
+
+9. Author Details
+
+Name: Kothapalli Kasim
+
+Registration Number: 26011cseai0096
+
+College: Sreenidhi University
